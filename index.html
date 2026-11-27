@@ -32,7 +32,7 @@
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font-body);font-size:16px;line-height:1.6;color:var(--ink);background:#f5f7f2;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{margin:0;overflow-x:hidden;overflow-x:clip;font-family:var(--font-body);font-size:16px;line-height:1.6;color:var(--ink);background:#f5f7f2;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2,h3{font-family:var(--font-display);font-weight:600;line-height:1;margin:0 0 .45em;letter-spacing:-.01em}
@@ -321,6 +321,11 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
 }
 @keyframes _unused{}
 /* ============================== RESPONSIVE: phones and small screens ============================== */
+.hero-text .eyebrow::before{display:none}
+@media (max-width:800px){
+  .rv-left,.rv-right{transform:none}
+  .hero-text .eyebrow{display:block;text-align:center}
+}
 @media (max-width:800px){
   .section{padding-block:72px}
   body{padding-bottom:84px}
