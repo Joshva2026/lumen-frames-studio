@@ -306,7 +306,7 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
   .footer-grid{grid-template-columns:1fr}
 }
 @media (max-width:800px){
-  .work,.work:nth-child(4n+1),.work:nth-child(4n+4){grid-column:span 12}
+  .work,.work:nth-child(4n+1),.work:nth-child(4n+4){grid-column:span 6}
   .form-row{grid-template-columns:1fr}
   .service{grid-template-columns:1fr;padding:1.6rem}
   .map,.map iframe{min-height:320px}
@@ -321,6 +321,20 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
 }
 @keyframes _unused{}
 /* ============================== RESPONSIVE: phones and small screens ============================== */
+@media (max-width:800px){
+  .works{gap:.9rem}
+  .work .media{aspect-ratio:3/4!important;border-radius:14px}
+  .work-meta{margin-top:.6rem;flex-direction:column;gap:.2rem}
+  .work-meta h3{font-size:1rem;line-height:1.2}
+  .work-meta span{font-size:.66rem;letter-spacing:.1em}
+  .work-cta{display:none}
+  .filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-1.5rem;padding:0 1.5rem 4px}
+  .filters::-webkit-scrollbar{display:none}
+  .filter-btn{flex:0 0 auto;white-space:nowrap}
+}
+@media (max-width:480px){
+  .work-meta h3{font-size:.92rem}
+}
 .hero-text .eyebrow::before{display:none}
 @media (max-width:800px){
   .rv-left,.rv-right{transform:none}
