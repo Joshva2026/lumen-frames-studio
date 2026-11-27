@@ -390,6 +390,33 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opac
   .walk-progress{display:none}
   .spot{animation:none}
 }
+/* ============================== STUDIO SCROLL FILM ============================== */
+.sv-pin{height:600vh;position:relative;background:#0e1a16}
+.sv-stage{position:sticky;top:0;height:100vh;overflow:hidden;color:#f5f7f2;background:#0e1a16}
+.sv-scene{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity 1.4s ease;will-change:opacity,transform}
+.sv-scene.on{opacity:1}
+.sv-shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(8,20,16,.5),rgba(8,20,16,.12) 35%,rgba(8,20,16,.88));pointer-events:none}
+.sv-hud{position:absolute;top:110px;left:6vw;right:6vw;z-index:3;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.sv-rec{display:inline-flex;align-items:center;gap:.5rem;color:#fff}
+.sv-rec i{width:9px;height:9px;border-radius:50%;background:#e5484d;box-shadow:0 0 12px #e5484d;animation:recBlink 1.4s steps(2,jump-none) infinite}
+@keyframes recBlink{50%{opacity:.15}}
+.sv-tc{color:#e0a526}
+.sv-copy{position:absolute;left:6vw;bottom:13vh;z-index:3;max-width:720px}
+.sv-copy .eyebrow{color:#e0a526}
+.sv-copy .eyebrow::before{background:#e0a526}
+.sv-copy h2{font-size:clamp(2.8rem,6vw,5.4rem);line-height:1;margin:.4rem 0 0;color:#f5f7f2;transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.sv-copy h2.swap{opacity:0;transform:translateY(18px)}
+.sv-bar{position:absolute;left:0;bottom:0;width:100%;height:3px;background:rgba(255,255,255,.14);z-index:3}
+.sv-bar span{display:block;height:100%;width:0;background:#e0a526}
+@media (max-width:800px){
+  .sv-hud{top:90px;font-size:.66rem}
+  .sv-copy{left:6vw;right:6vw;bottom:12vh}
+}
+@media (prefers-reduced-motion:reduce){
+  .sv-pin{height:auto}
+  .sv-stage{position:relative;height:80vh}
+  .sv-rec i{animation:none}
+}
 </style>
   <script>
     (function () {
@@ -459,6 +486,25 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opac
       <span>Portraits</span><span>Weddings</span><span>Events</span><span>Products</span><span>Family</span><span>Corporate</span>
     </div>
   </div>
+
+  <!-- ============ STUDIO SCROLL FILM (scroll-scrubbed background) ============ -->
+  <section class="sv-pin" id="studio-video" data-bg="#0e1a16" aria-label="Studio experience">
+    <div class="sv-stage">
+        <div class="sv-scene" style="background-image:url('https://images.unsplash.com/photo-1718871784114-7c21103d3212?auto=format&fit=crop&w=2000&q=80')"></div>
+        <div class="sv-scene" style="background-image:url('https://images.unsplash.com/photo-1777322615136-2f1d5d636cc4?auto=format&fit=crop&w=2000&q=80')"></div>
+        <div class="sv-scene" style="background-image:url('https://images.unsplash.com/photo-1647427854253-b92bb40c9330?auto=format&fit=crop&w=2000&q=80')"></div>
+        <div class="sv-scene" style="background-image:url('https://images.unsplash.com/photo-1648740678671-c37d78567ea8?auto=format&fit=crop&w=2000&q=80')"></div>
+        <div class="sv-scene" style="background-image:url('https://images.unsplash.com/photo-1791056574126-af162e920ddf?auto=format&fit=crop&w=2000&q=80')"></div>
+        <div class="sv-scene" style="background-image:url('https://images.unsplash.com/photo-1791056574617-6f2c0c570352?auto=format&fit=crop&w=2000&q=80')"></div>
+      <div class="sv-shade" aria-hidden="true"></div>
+      <div class="sv-hud" aria-hidden="true"><span class="sv-rec"><i></i>REC</span><span class="sv-tc" id="sv-tc">00:00:00:00</span></div>
+      <div class="sv-copy">
+        <p class="eyebrow">Studio experience</p>
+        <h2 id="sv-title">Welcome to the studio</h2>
+      </div>
+      <div class="sv-bar" aria-hidden="true"><span id="sv-bar"></span></div>
+    </div>
+  </section>
 
   <!-- ============ STUDIO WALK-IN (scroll-driven 3D room) ============ -->
   <section class="walk-pin" id="studio-walk" data-bg="#0e1a16" aria-label="Walk through our studio">
@@ -1058,6 +1104,47 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opac
     bodyEl.style.overflow = "";
     lastFocus && lastFocus.focus();
   }
+  /* ============================== STUDIO SCROLL FILM: scrubbed background ============================== */
+  const svPin = $("#studio-video");
+  const svScenes = $$(".sv-scene");
+  const svTitles = ["Welcome to the studio", "Every light, placed with intent", "Backdrops for every mood", "Gear checked, ready to shoot", "Daylight and studio light, blended", "Your story starts with one frame"];
+  const svTc = $("#sv-tc");
+  const svTitle = $("#sv-title");
+  const svBar = $("#sv-bar span");
+  const SV_SECONDS = 60;
+  let svLast = -1;
+  function onStudioFilm() {
+    if (!svPin) return;
+    const r = svPin.getBoundingClientRect();
+    const range = svPin.offsetHeight - window.innerHeight;
+    const p = reduce ? 0 : clamp(range > 0 ? -r.top / range : 0);
+    const n = svScenes.length;
+    const idx = Math.min(n - 1, Math.floor(p * n * 0.999));
+    svScenes.forEach((s, i) => {
+      const local = clamp(p * n - i);            // 0..1 progress through this scene
+      s.classList.toggle("on", i === idx);
+      s.style.transform = `scale(${(1.14 - 0.14 * local).toFixed(4)})`; // slow push-in
+    });
+    if (idx !== svLast) {
+      svLast = idx;
+      svTitle.classList.add("swap");
+      setTimeout(() => { svTitle.textContent = svTitles[idx]; svTitle.classList.remove("swap"); }, 420);
+    }
+    const t = p * SV_SECONDS;
+    const hh = String(Math.floor(t / 3600)).padStart(2, "0");
+    const mm = String(Math.floor(t / 60) % 60).padStart(2, "0");
+    const ss = String(Math.floor(t) % 60).padStart(2, "0");
+    const ff = String(Math.floor((t % 1) * 24)).padStart(2, "0");
+    svTc.textContent = `${hh}:${mm}:${ss}:${ff}`;
+    svBar.style.width = (p * 100).toFixed(1) + "%";
+  }
+  let svTicking = false;
+  window.addEventListener("scroll", () => {
+    if (!svTicking) { svTicking = true; requestAnimationFrame(() => { onStudioFilm(); svTicking = false; }); }
+  }, { passive: true });
+  window.addEventListener("resize", onStudioFilm);
+  onStudioFilm();
+
   /* ============================== STUDIO WALK-IN: scroll drives the camera ============================== */
   const walkPin = $("#studio-walk");
   const walkRoom = $("#walk-room");
