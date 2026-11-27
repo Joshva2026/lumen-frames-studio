@@ -155,6 +155,19 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
 .work-meta h3{font-size:1.5rem;margin:0}
 .work-meta span{font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:var(--accent-ink);font-weight:700;white-space:nowrap}
 .work.hidden{display:none}
+.film{grid-column:span 6;cursor:pointer;transition:transform 1.1s var(--ease)}
+.film .media{aspect-ratio:16/9}
+.film:hover .media{transform:translateY(-8px);box-shadow:0 30px 60px -20px rgba(29,20,16,.35)}
+.film:hover .media img{transform:scale(1.05)}
+.play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .5s var(--ease)}
+.play::after{content:"";margin-left:6px;border-left:18px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent}
+.film:hover .play{transform:scale(1.1)}
+.reel{position:fixed;inset:0;z-index:300;background:rgba(20,10,5,.92);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.reel.open{opacity:1;visibility:visible}
+.reel-box{position:relative;width:min(960px,92vw);aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;display:grid;place-items:center;color:#fff;text-align:center;padding:2rem}
+.reel-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.reel-close{position:absolute;top:1.2rem;right:1.4rem;background:none;border:0;color:#fff;font-size:2.4rem;cursor:pointer;line-height:1}
+@media (max-width:800px){.film{grid-column:span 12}}
 .work-cta{position:absolute;inset:auto 18px 18px auto;background:#fff;color:var(--ink);font-weight:700;font-size:.82rem;padding:.5rem 1rem;border-radius:999px;transform:translateY(20px);opacity:0;transition:all .5s var(--ease)}
 .work:hover .work-cta{transform:none;opacity:1}
 
@@ -318,6 +331,7 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu"><span></span><span></span><span></span></button>
     <nav class="nav-links" id="nav-links" aria-label="Primary">
       <a href="#work">Work</a>
+      <a href="#films">Films</a>
       <a href="#services">Services</a>
       <a href="#packages">Packages</a>
       <a href="#events">Events</a>
@@ -380,6 +394,18 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
       </header>
       <div class="filters" id="filters" role="tablist" aria-label="Filter work"></div>
       <div class="works" id="works"></div>
+    </div>
+  </section>
+
+  <!-- ============ FILMS ============ -->
+  <section class="section" data-bg="#fff1e8" id="films" aria-labelledby="films-title">
+    <div class="container">
+      <header class="section-head rv rv-up">
+        <p class="eyebrow">Films</p>
+        <h2 id="films-title" data-split>Moving <em>frames</em></h2>
+        <p>Highlight reels and short films from weddings, events and ceremonies.</p>
+      </header>
+      <div class="works" id="films-grid"></div>
     </div>
   </section>
 
@@ -520,7 +546,7 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
       <a href="#top" class="logo"><span class="logo-mark">◉</span><span>Lumen<em>Frames</em></span></a>
       <p class="small">Photography that feels like you.</p>
     </div>
-    <nav aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#events">Events</a><a href="#visit">Visit</a><a href="#contact">Enquire</a></nav>
+    <nav aria-label="Footer"><a href="#work">Work</a><a href="#films">Films</a><a href="#services">Services</a><a href="#packages">Packages</a><a href="#events">Events</a><a href="#visit">Visit</a><a href="#contact">Enquire</a></nav>
     <div>
       <p class="small">Sample imagery via <a href="https://unsplash.com" rel="noopener">Unsplash</a>. Replace with studio work before launch.</p>
       <p class="small">© <span id="year"></span> Lumen Frames Studio.</p>
@@ -531,6 +557,11 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
 <button class="to-top" id="to-top" aria-label="Back to top">↑</button>
 
 <!-- ============ PROJECT OVERLAY ============ -->
+<div class="reel" id="reel" role="dialog" aria-modal="true" aria-label="Film player" aria-hidden="true">
+  <button class="reel-close" id="reel-close" aria-label="Close film">&times;</button>
+  <div class="reel-box" id="reel-box"></div>
+</div>
+
 <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Project details" aria-hidden="true">
   <button class="overlay-close" id="overlay-close" aria-label="Close project">&times;</button>
   <div class="overlay-inner">
@@ -577,8 +608,29 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
     { cat: "wedding", title: "Couple at dusk", year: "2026", img: "https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=1400&q=80", desc: "A quiet walk at sunset, the couple's first photos together as a married pair." },
     { cat: "event", title: "Corporate conference", year: "2025", img: "https://images.unsplash.com/photo-1599739291127-15c456e459ee?auto=format&fit=crop&w=1600&q=80", desc: "Speakers, panels and networking, covered with discreet lighting and fast turnaround." },
     { cat: "product", title: "Jewellery detail", year: "2026", img: "https://images.unsplash.com/photo-1680503525530-d21c05862d4d?auto=format&fit=crop&w=1200&q=80", desc: "Macro product work that shows texture and craft at every angle." },
+    { cat: "wedding", title: "Traditional mandap ceremony", year: "2026", img: "https://images.unsplash.com/photo-1587271636175-90d58cdad458?auto=format&fit=crop&w=1400&q=80", desc: "The mandap and the couple's vows, framed so every ritual stays in view." },
+    { cat: "wedding", title: "Ballroom ritual", year: "2026", img: "https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=1400&q=80", desc: "A wedding ritual in a grand hall, lit to keep the warmth of the moment." },
+    { cat: "newhome", title: "Griha pravesh ceremony", year: "2026", img: "https://images.unsplash.com/photo-1586982599726-11708daaceca?auto=format&fit=crop&w=1400&q=80", desc: "The home blessing and first lamp-lighting, documented with respect for the rituals and the family." },
+    { cat: "newhome", title: "New home at dusk", year: "2026", img: "https://images.unsplash.com/photo-1730130588406-2facc289a2d4?auto=format&fit=crop&w=1400&q=80", desc: "Twilight frames of the new home, shot to show its warmth once the puja is done." },
+    { cat: "indian", title: "Haldi ceremony", year: "2026", img: "https://images.unsplash.com/photo-1681717166573-f71589207785?auto=format&fit=crop&w=1400&q=80", desc: "Bright, joyful haldi moments, captured close and candid as family gathers." },
+    { cat: "indian", title: "Mehendi details", year: "2026", img: "https://images.unsplash.com/photo-1790808415650-9da77af4bba7?auto=format&fit=crop&w=1400&q=80", desc: "Close-up mehendi work, lit to bring out the pattern and the bangles." },
+    { cat: "indian", title: "Sangeet celebration", year: "2026", img: "https://images.unsplash.com/photo-1645264090488-a019de493023?auto=format&fit=crop&w=1400&q=80", desc: "Traditional dance and celebration coverage, with lighting that keeps up with movement." },
+    { cat: "indian", title: "Seemantham baby shower", year: "2026", img: "https://images.unsplash.com/photo-1768776183122-95c7d3adbf3e?auto=format&fit=crop&w=1400&q=80", desc: "A traditional baby shower, recorded warmly with family portraits and blessings." },
   ];
-  const CATS = [["all","All"],["portrait","Portraits"],["wedding","Weddings"],["event","Events"],["product","Products"]];
+  const CATS = [
+    ["all", "All"], ["wedding", "Marriage & Weddings"], ["event", "Events"],
+    ["newhome", "New Home Ceremonies"], ["indian", "Indian-Style Shoots"],
+    ["portrait", "Portraits"], ["product", "Products"],
+  ];
+  const SERVICE_FOR = { wedding: "Wedding", event: "Event coverage", newhome: "New home ceremony", indian: "Indian-style shoot", portrait: "Portrait session", product: "Product photography" };
+
+  // Films: paste a YouTube or Vimeo embed URL into src to play it in the reel viewer.
+  const FILMS = [
+    { title: "Wedding highlight film", year: "2026", poster: "https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1400&q=80", src: "" },
+    { title: "Event recap reel", year: "2025", poster: "https://images.unsplash.com/photo-1599739291127-15c456e459ee?auto=format&fit=crop&w=1400&q=80", src: "" },
+    { title: "Griha pravesh film", year: "2026", poster: "https://images.unsplash.com/photo-1586982599726-11708daaceca?auto=format&fit=crop&w=1400&q=80", src: "" },
+    { title: "Indian-style celebration", year: "2026", poster: "https://images.unsplash.com/photo-1645264090488-a019de493023?auto=format&fit=crop&w=1400&q=80", src: "" },
+  ];
 
   let HOURS = [
     { day: "Monday", open: "10:00", close: "19:00" }, { day: "Tuesday", open: "10:00", close: "19:00" },
@@ -674,6 +726,15 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
         <span class="work-cta">View project</span>
       </div>
       <div class="work-meta"><h3>${esc(w.title)}</h3><span>${esc(w.year)}</span></div>
+    </article>`).join("");
+
+  $("#films-grid").innerHTML = FILMS.map((f, i) => `
+    <article class="film rv rv-up" data-index="${i}" tabindex="0" role="button" aria-label="Play ${esc(f.title)}" style="transition-delay:${(i % 2) * 110}ms">
+      <div class="media" style="position:relative">
+        <img src="${f.poster}" alt="${esc(f.title)}" loading="lazy" />
+        <span class="play" aria-hidden="true"></span>
+      </div>
+      <div class="work-meta"><h3>${esc(f.title)}</h3><span>${esc(f.year)}</span></div>
     </article>`).join("");
 
   $("#events-grid").innerHTML = EVENTS.map((e, i) => {
@@ -839,14 +900,14 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
     if (!btn) return;
     const key = btn.dataset.filter;
     $$(".filter-btn").forEach((b) => { const on = b === btn; b.classList.toggle("is-active", on); b.setAttribute("aria-selected", String(on)); });
-    $$(".work").forEach((card) => card.classList.toggle("hidden", key !== "all" && card.dataset.cat !== key));
+    $$("#works .work").forEach((card) => card.classList.toggle("hidden", key !== "all" && card.dataset.cat !== key));
   });
 
   /* ============================== PROJECT OVERLAY ============================== */
   const overlay = $("#overlay");
   let current = 0;
   let lastFocus = null;
-  const CAT_LABEL = { portrait: "Portraits", wedding: "Weddings", event: "Events", product: "Products" };
+  const CAT_LABEL = Object.fromEntries(CATS.filter(([k]) => k !== "all"));
   function showProject(i) {
     current = (i + WORKS.length) % WORKS.length;
     const w = WORKS[current];
@@ -856,7 +917,7 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
     $("#ov-title").textContent = w.title;
     $("#ov-desc").textContent = w.desc;
     $("#ov-meta").textContent = `${w.year} · Project ${current + 1} of ${WORKS.length}`;
-    $("#ov-cta").dataset.service = CAT_LABEL[w.cat] === "Portraits" ? "Portrait session" : CAT_LABEL[w.cat] === "Weddings" ? "Wedding" : CAT_LABEL[w.cat] === "Events" ? "Event coverage" : "Product photography";
+    $("#ov-cta").dataset.service = SERVICE_FOR[w.cat] || "Enquiry";
   }
   function openProject(i) {
     lastFocus = document.activeElement;
@@ -872,6 +933,43 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
     bodyEl.style.overflow = "";
     lastFocus && lastFocus.focus();
   }
+  /* ============================== FILM REEL VIEWER ============================== */
+  const reel = $("#reel");
+  function openReel(i) {
+    const f = FILMS[i];
+    const box = $("#reel-box");
+    box.innerHTML = "";
+    if (f.src) {
+      const frame = document.createElement("iframe");
+      frame.src = f.src;
+      frame.allow = "autoplay; fullscreen; picture-in-picture";
+      frame.allowFullscreen = true;
+      frame.title = f.title;
+      box.appendChild(frame);
+    } else {
+      box.insertAdjacentHTML("beforeend", `<p><strong>${esc(f.title)}</strong><br />This film is coming soon.</p>`);
+    }
+    reel.classList.add("open");
+    reel.setAttribute("aria-hidden", "false");
+    $("#reel-close").focus();
+  }
+  function closeReel() {
+    reel.classList.remove("open");
+    reel.setAttribute("aria-hidden", "true");
+    $("#reel-box").innerHTML = ""; // stops playback
+  }
+  $("#films-grid").addEventListener("click", (e) => {
+    const card = e.target.closest(".film");
+    if (card) openReel(Number(card.dataset.index));
+  });
+  $("#films-grid").addEventListener("keydown", (e) => {
+    const card = e.target.closest(".film");
+    if (card && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); openReel(Number(card.dataset.index)); }
+  });
+  $("#reel-close").addEventListener("click", closeReel);
+  reel.addEventListener("click", (e) => { if (e.target === reel) closeReel(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && reel.classList.contains("open")) closeReel(); });
+
   $("#works").addEventListener("click", (e) => {
     const card = e.target.closest(".work");
     if (card) openProject(Number(card.dataset.index));
