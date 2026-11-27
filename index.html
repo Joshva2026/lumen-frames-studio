@@ -318,9 +318,50 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
   .map,.map iframe{min-height:320px}
 }
 @keyframes _unused{}
+
+/* ============================== CINEMATIC INTRO + LANDING ============================== */
+.intro{position:fixed;inset:0;z-index:999;display:none;place-items:center;background:#0e1a16;color:#f5f7f2;text-align:center;pointer-events:none;animation:introOut .9s var(--ease) 3.3s forwards}
+html.intro-on .intro{display:grid}
+.intro-logo{opacity:0;animation:logoIn 1.5s var(--ease) .25s forwards,logoOut 1.3s ease-in 2.6s forwards}
+.intro-mark{display:block;font-family:var(--font-display);font-style:italic;font-size:clamp(2.8rem,8vw,5.6rem);line-height:1;color:#e0a526}
+.intro-name{display:block;margin-top:1rem;font-size:clamp(.72rem,1.2vw,.9rem);letter-spacing:.5em;text-transform:uppercase;padding-left:.5em}
+@keyframes logoIn{from{opacity:0;filter:blur(10px);transform:translateY(12px)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes logoOut{to{opacity:0;filter:blur(10px);transform:scale(1.04)}}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+
+html.intro-on,html.intro-on body{overflow:hidden}
+html.intro-on .hero-text{visibility:hidden}
+
+/* Letterbox bars: visible during the intro, then open like a film */
+.letterbox{position:absolute;left:0;right:0;height:0;background:#0e1a16;z-index:4;transition:height 1.9s var(--ease)}
+.letterbox.top{top:0}
+.letterbox.bottom{bottom:0}
+html.intro-on .letterbox{height:13vh}
+
+/* Camera move on the hero photo once the intro has finished */
+html.intro-done .hero-media img{animation:heroIn 2.6s var(--ease) backwards}
+@keyframes heroIn{from{transform:scale(1.45);filter:blur(16px) brightness(.6)}to{transform:scale(1.25);filter:blur(0) brightness(.92)}}
+
+/* Film grain over the whole page */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 </style>
+  <script>
+    (function () {
+      var r = document.documentElement;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("intro-on");
+      setTimeout(function () { r.classList.remove("intro-on"); r.classList.add("intro-done"); }, 6000);
+    })();
+  </script>
 </head>
 <body>
+  <!-- ============ BRAND INTRO ============ -->
+  <div class="intro" id="intro-splash" aria-hidden="true">
+    <div class="intro-logo">
+      <span class="intro-mark">Lumen Frames</span>
+      <span class="intro-name">Studio</span>
+    </div>
+  </div>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -350,6 +391,8 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
         <div class="media"><img id="hero-img" src="https://images.unsplash.com/photo-1606143412458-acc5f86de897?auto=format&fit=crop&w=1800&q=80" alt="Featured studio portrait" fetchpriority="high" /></div>
         <div class="hero-veil"></div>
       </div>
+      <div class="letterbox top" aria-hidden="true"></div>
+      <div class="letterbox bottom" aria-hidden="true"></div>
       <div class="hero-text">
         <p class="eyebrow rv rv-up">Photography Studio · Est. 2014</p>
         <h1 data-split>Moments, {framed} with light and care.</h1>
@@ -800,7 +843,19 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
   }, { threshold: 0.25 });
 
   function observeReveals() {
-    $$(".rv:not(.in)").forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add("in")));
+    $$(".rv:not(.in)").filter((el) => !el.closest(".hero-text")).forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add("in")));
+
+  /* ============================== BRAND INTRO → HERO REVEAL ============================== */
+  const rootEl = document.documentElement;
+  if (rootEl.classList.contains("intro-on")) {
+    setTimeout(() => {
+      rootEl.classList.replace("intro-on", "intro-done");
+      $$(".hero-text .rv:not(.in)").forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add("in")));
+    }, 3500);
+    setTimeout(() => { const s = $("#intro-splash"); if (s) s.remove(); }, 4600);
+  } else {
+    $$(".hero-text .rv:not(.in)").forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add("in")));
+  }
   }
   $$("[data-split]").forEach((el) => (splitIO ? splitIO.observe(el) : $$(".w", el).forEach((w) => w.classList.add("in"))));
   renderPackages("standard");
