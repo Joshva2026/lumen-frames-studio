@@ -328,7 +328,6 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
 }
 @media (max-width:800px){
   .section{padding-block:72px}
-  body{padding-bottom:84px}
   .hero-actions{flex-direction:column;align-items:stretch;padding:0 1.5rem}
   .hero-actions .btn{width:100%}
   .stats{grid-template-columns:repeat(2,1fr);gap:1.6rem}
@@ -351,8 +350,6 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
   .toggle-btn{flex:1;padding:.6rem .5rem;font-size:.9rem}
   .cycle{font-size:clamp(2.4rem,11vw,3.4rem)}
   .footer-grid{gap:1.4rem}
-  .book-bar{padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));gap:.5rem}
-  .book-bar .btn{font-size:.82rem;padding:.7rem .5rem}
   .marquee-track{font-size:1.6rem}
 }
 
@@ -365,12 +362,8 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
 .step h3{font-size:1.5rem;margin:0 0 .5rem}
 .step p{color:var(--muted);margin:0}
 .booking-cta{text-align:center;margin-top:3rem}
-.book-bar{display:none}
 @media (max-width:800px){
   .steps{grid-template-columns:1fr}
-  .book-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;gap:.6rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(245,247,242,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
-  .book-bar .btn{flex:1;text-align:center;padding:.8rem 1rem;font-size:.9rem}
-  .to-top{bottom:96px!important}
 }
 /* ============================== CINEMATIC BRAND INTRO ============================== */
 .intro{position:fixed;inset:0;z-index:999;display:none;place-items:center;overflow:hidden;pointer-events:none;animation:introGone 0s linear 5.4s forwards}
@@ -671,10 +664,6 @@ html.intro-done .hero-media img{animation:heroIn 2.4s var(--ease) backwards}
   </div>
 </footer>
 
-<div class="book-bar" aria-label="Quick booking">
-  <a href="#contact" class="btn btn-primary">Check availability</a>
-  <a href="#packages" class="btn btn-ghost">Packages</a>
-</div>
 <button class="to-top" id="to-top" aria-label="Back to top">↑</button>
 
 <!-- ============ PROJECT OVERLAY ============ -->
