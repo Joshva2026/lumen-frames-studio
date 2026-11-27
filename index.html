@@ -306,18 +306,51 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
   .footer-grid{grid-template-columns:1fr}
 }
 @media (max-width:800px){
+  .work,.work:nth-child(4n+1),.work:nth-child(4n+4){grid-column:span 12}
+  .form-row{grid-template-columns:1fr}
+  .service{grid-template-columns:1fr;padding:1.6rem}
+  .map,.map iframe{min-height:320px}
+}
+@media (max-width:1000px){
   .nav-toggle{display:flex}
   .nav-links{position:fixed;top:82px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:rgba(245,247,242,.98);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .6s var(--ease)}
   .nav-links.is-open{max-height:460px}
   .nav-links a:not(.btn){padding:1rem 1.5rem;border-top:1px solid var(--line)}
   .nav-links a:not(.btn)::after{display:none}
   .nav-links .btn{margin:1rem 1.5rem}
-  .work,.work:nth-child(4n+1),.work:nth-child(4n+4){grid-column:span 12}
-  .form-row{grid-template-columns:1fr}
-  .service{grid-template-columns:1fr;padding:1.6rem}
-  .map,.map iframe{min-height:320px}
 }
 @keyframes _unused{}
+/* ============================== RESPONSIVE: phones and small screens ============================== */
+@media (max-width:800px){
+  .section{padding-block:72px}
+  body{padding-bottom:84px}
+  .hero-actions{flex-direction:column;align-items:stretch;padding:0 1.5rem}
+  .hero-actions .btn{width:100%}
+  .stats{grid-template-columns:repeat(2,1fr);gap:1.6rem}
+  .intro-lead{font-size:clamp(1.8rem,7vw,2.6rem)}
+}
+@media (max-width:480px){
+  .container{width:min(100% - 2rem,var(--container))}
+  h1{font-size:clamp(2.5rem,12vw,3.4rem)}
+  h2{font-size:clamp(2.1rem,9.5vw,2.8rem)}
+  .section-head{margin-bottom:2.2rem}
+  .packages,.events{grid-template-columns:1fr}
+  .package{padding:2rem 1.5rem}
+  .service{padding:1.3rem;gap:1rem}
+  .service .num{font-size:2.3rem}
+  .step{padding:1.6rem 1.4rem}
+  .step b{font-size:2.6rem}
+  .overlay-inner{width:min(100% - 2rem,1200px);padding:4.5rem 0 3rem}
+  .overlay-close{top:14px;right:14px;width:46px;height:46px}
+  .toggle{display:flex;width:100%}
+  .toggle-btn{flex:1;padding:.6rem .5rem;font-size:.9rem}
+  .cycle{font-size:clamp(2.4rem,11vw,3.4rem)}
+  .footer-grid{gap:1.4rem}
+  .book-bar{padding:.6rem .8rem calc(.6rem + env(safe-area-inset-bottom));gap:.5rem}
+  .book-bar .btn{font-size:.82rem;padding:.7rem .5rem}
+  .marquee-track{font-size:1.6rem}
+}
+
 /* ============================== CONVERSION + PREMIUM POLISH ============================== */
 .btn-primary{box-shadow:0 14px 30px -14px rgba(15,107,86,.6)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
