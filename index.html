@@ -344,6 +344,52 @@ html.intro-done .hero-media img{animation:heroIn 2.6s var(--ease) backwards}
 
 /* Film grain over the whole page */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.06;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+/* ============================== STUDIO WALK-IN ============================== */
+.walk-pin{height:320vh;position:relative;background:#0e1a16}
+.walk-stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1100px;perspective-origin:50% 45%;color:#f5f7f2}
+.walk-room{--W:1800px;--H:1100px;--D:2200px;position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.wall{position:absolute;left:calc(var(--W) / -2);top:calc(var(--H) / -2);width:var(--W);height:var(--H);background-size:cover;background-position:center;background-color:#17271f;backface-visibility:hidden}
+.wall::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,16,.2),rgba(8,20,16,.7))}
+.wall.back{transform:translateZ(calc(var(--D) / -2))}
+.wall.left{width:var(--D);left:calc(var(--D) / -2);transform:rotateY(90deg) translateZ(calc(var(--W) / -2))}
+.wall.right{width:var(--D);left:calc(var(--D) / -2);transform:rotateY(-90deg) translateZ(calc(var(--W) / -2))}
+.wall.floor{width:var(--W);height:var(--D);top:calc(var(--D) / -2);background:linear-gradient(180deg,#22372d,#0b1512);transform:rotateX(90deg) translateZ(calc(var(--H) / -2))}
+.wall.ceil{width:var(--W);height:var(--D);top:calc(var(--D) / -2);background:#0a1411;transform:rotateX(-90deg) translateZ(calc(var(--H) / -2))}
+.wall.floor::after,.wall.ceil::after{display:none}
+.spot{position:absolute;inset:0;background:radial-gradient(ellipse 45% 40% at 42% 42%,rgba(255,226,170,.5),transparent 70%);mix-blend-mode:screen;animation:spotBreath 6s ease-in-out infinite}
+@keyframes spotBreath{50%{opacity:.6}}
+.softbox{position:absolute;left:-170px;top:-230px;width:340px;height:460px;border-radius:6px;background:linear-gradient(160deg,#fffaf0,#f3dca4 60%,#e0a526);box-shadow:0 0 140px 30px rgba(255,214,140,.35);opacity:.9}
+.softbox.sb-1{transform:translate3d(-640px,-90px,-520px) rotateY(38deg)}
+.softbox.sb-2{transform:translate3d(680px,-60px,-760px) rotateY(-40deg);width:260px;height:360px;left:-130px;top:-180px}
+.stand{position:absolute;left:-4px;top:-420px;width:8px;height:820px;background:linear-gradient(90deg,#050807,#1d2a24,#050807);border-radius:4px}
+.stand.st-1{transform:translate3d(-640px,300px,-520px)}
+.stand.st-2{transform:translate3d(680px,300px,-760px)}
+.walk-vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 40%,rgba(8,20,16,.88));z-index:4}
+.walk-copy{position:absolute;left:6vw;bottom:14vh;width:min(520px,86vw);z-index:5;min-height:300px}
+.walk-copy .eyebrow{color:#e0a526}
+.walk-copy .eyebrow::before{background:#e0a526}
+.walk-copy h2{font-size:clamp(2.6rem,5vw,4.2rem);line-height:1.02;margin:.4rem 0 1rem;color:#f5f7f2}
+.walk-copy h2 em{color:#e0a526}
+.walk-copy p{color:#d9e4dc;font-size:1.05rem}
+.walk-step{position:absolute;left:0;bottom:0;width:100%;opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1.2s var(--ease)}
+.walk-step.on{opacity:1;transform:none}
+.walk-progress{position:absolute;left:0;bottom:0;width:100%;height:3px;background:rgba(255,255,255,.12);z-index:6}
+.walk-progress span{display:block;height:100%;width:0;background:#e0a526}
+@media (max-width:800px){
+  .walk-room{--W:1100px;--H:720px;--D:1500px}
+  .walk-copy{left:6vw;right:6vw;bottom:10vh;width:auto;min-height:260px}
+  .walk-copy h2{font-size:2.3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .walk-pin{height:auto}
+  .walk-stage{position:relative;height:auto;min-height:80vh}
+  .walk-room{position:absolute}
+  .walk-copy{position:relative;left:auto;bottom:auto;padding:4rem 6vw;min-height:0}
+  .walk-step{position:relative;opacity:1;transform:none;margin-bottom:2rem}
+  .walk-step:not(.on){display:block}
+  .walk-progress{display:none}
+  .spot{animation:none}
+}
 </style>
   <script>
     (function () {
@@ -413,6 +459,30 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opac
       <span>Portraits</span><span>Weddings</span><span>Events</span><span>Products</span><span>Family</span><span>Corporate</span>
     </div>
   </div>
+
+  <!-- ============ STUDIO WALK-IN (scroll-driven 3D room) ============ -->
+  <section class="walk-pin" id="studio-walk" data-bg="#0e1a16" aria-label="Walk through our studio">
+    <div class="walk-stage">
+      <div class="walk-room" id="walk-room">
+        <div class="wall back" style="background-image:url('https://images.unsplash.com/photo-1718871784114-7c21103d3212?auto=format&fit=crop&w=1800&q=80')"><span class="spot"></span></div>
+        <div class="wall left" style="background-image:url('https://images.unsplash.com/photo-1647427854253-b92bb40c9330?auto=format&fit=crop&w=1400&q=80')"></div>
+        <div class="wall right" style="background-image:url('https://images.unsplash.com/photo-1648740678671-c37d78567ea8?auto=format&fit=crop&w=1400&q=80')"></div>
+        <div class="wall floor"></div>
+        <div class="wall ceil"></div>
+        <div class="stand st-1"></div>
+        <div class="softbox sb-1"></div>
+        <div class="stand st-2"></div>
+        <div class="softbox sb-2"></div>
+      </div>
+      <div class="walk-vignette" aria-hidden="true"></div>
+      <div class="walk-copy">
+        <div class="walk-step on"><p class="eyebrow">01 · The cyclorama</p><h2>Step <em>inside.</em></h2><p>A seamless backdrop and a calm room, so the light and the subject are the only things in focus.</p></div>
+        <div class="walk-step"><p class="eyebrow">02 · The light</p><h2>Shape the <em>light.</em></h2><p>Softboxes and stands are set for each look, from soft portraits to crisp editorial edges.</p></div>
+        <div class="walk-step"><p class="eyebrow">03 · The frame</p><h2>Your <em>story.</em></h2><p>Once the set is ready, we bring you in front of the lens.</p></div>
+      </div>
+      <div class="walk-progress" aria-hidden="true"><span id="walk-bar"></span></div>
+    </div>
+  </section>
 
   <!-- ============ INTRO ============ -->
   <section class="section" data-bg="#e6eee8" id="intro">
@@ -988,6 +1058,28 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opac
     bodyEl.style.overflow = "";
     lastFocus && lastFocus.focus();
   }
+  /* ============================== STUDIO WALK-IN: scroll drives the camera ============================== */
+  const walkPin = $("#studio-walk");
+  const walkRoom = $("#walk-room");
+  const walkSteps = $$(".walk-step");
+  const walkBar = $("#walk-bar");
+  function onWalk() {
+    if (!walkPin) return;
+    const r = walkPin.getBoundingClientRect();
+    const range = walkPin.offsetHeight - window.innerHeight;
+    const p = reduce ? 0.5 : clamp(range > 0 ? -r.top / range : 0);
+    walkRoom.style.transform = `translate3d(0,0,${(-1400 + p * 2100).toFixed(0)}px)`;
+    const step = Math.min(walkSteps.length - 1, Math.floor(p * walkSteps.length * 0.999));
+    walkSteps.forEach((s, i) => s.classList.toggle("on", i === step));
+    walkBar.style.width = (p * 100).toFixed(1) + "%";
+  }
+  let walkTicking = false;
+  window.addEventListener("scroll", () => {
+    if (!walkTicking) { walkTicking = true; requestAnimationFrame(() => { onWalk(); walkTicking = false; }); }
+  }, { passive: true });
+  window.addEventListener("resize", onWalk);
+  onWalk();
+
   /* ============================== FILM REEL VIEWER ============================== */
   const reel = $("#reel");
   function openReel(i) {
