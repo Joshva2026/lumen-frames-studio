@@ -372,9 +372,54 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
   .book-bar .btn{flex:1;text-align:center;padding:.8rem 1rem;font-size:.9rem}
   .to-top{bottom:96px!important}
 }
+/* ============================== CINEMATIC BRAND INTRO ============================== */
+.intro{position:fixed;inset:0;z-index:999;display:none;place-items:center;overflow:hidden;pointer-events:none;animation:introGone 0s linear 5.4s forwards}
+html.intro-on .intro{display:grid}
+@keyframes introGone{to{visibility:hidden}}
+.intro-bg{position:absolute;inset:0;background:linear-gradient(180deg,#0e1a16,#13251e);animation:curtainUp 1.2s var(--ease) 4.1s forwards}
+@keyframes curtainUp{to{transform:translateY(-100%)}}
+.intro-glow{position:absolute;width:72vmin;height:72vmin;border-radius:50%;background:radial-gradient(circle,rgba(201,162,74,.38),rgba(15,107,86,.12) 45%,transparent 68%);opacity:0;animation:glowIn 2.6s var(--ease) .2s forwards,glowOut 1.5s ease 3.0s forwards}
+@keyframes glowIn{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:scale(1)}}
+@keyframes glowOut{to{opacity:0;transform:scale(1.25)}}
+.intro-brand{position:relative;z-index:2;text-align:center;color:#f5f7f2;opacity:0;animation:brandIn 1.7s var(--ease) .3s forwards,brandOut 1.5s cubic-bezier(.4,0,.2,1) 3.0s forwards}
+@keyframes brandIn{from{opacity:0;filter:blur(14px);transform:translateY(14px) scale(.97)}to{opacity:1;filter:blur(0);transform:none}}
+@keyframes brandOut{to{opacity:0;filter:blur(12px);transform:scale(1.04)}}
+.intro-ring{width:clamp(74px,12vw,112px);height:auto;margin-bottom:1.5rem;overflow:visible}
+.intro-ring circle{fill:none;stroke:#c9a24a;stroke-width:1.1;stroke-dasharray:280;stroke-dashoffset:280;animation:drawRing 1.9s var(--ease) .5s forwards}
+.intro-ring circle.core{stroke:#1f8a70;stroke-width:4;stroke-dasharray:140;stroke-dashoffset:140;animation:drawRing 1.2s var(--ease) 1.0s forwards}
+@keyframes drawRing{to{stroke-dashoffset:0}}
+.intro-word{font-family:var(--font-display);font-size:clamp(2.7rem,7.5vw,5rem);line-height:1;font-weight:500;letter-spacing:.01em}
+.intro-word em{font-style:italic;color:#c9a24a;margin-left:.14em}
+.intro-line{display:block;width:0;height:1px;margin:1.4rem auto 1rem;background:linear-gradient(90deg,transparent,#c9a24a,transparent);animation:lineGrow 1.5s var(--ease) 1.2s forwards}
+@keyframes lineGrow{to{width:min(260px,62vw)}}
+.intro-studio{display:block;font-size:.72rem;letter-spacing:.6em;text-transform:uppercase;padding-left:.6em;opacity:0;animation:fadeUp 1.3s var(--ease) 1.8s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:.85;transform:none}}
+html.intro-on,html.intro-on body{overflow:hidden}
+html.intro-on .hero-text{visibility:hidden}
+html.intro-done .hero-media img{animation:heroIn 2.4s var(--ease) backwards}
+@keyframes heroIn{from{transform:scale(1.35);filter:blur(12px) brightness(.7)}to{transform:scale(1.25);filter:none}}
 </style>
+  <script>
+    (function () {
+      var r = document.documentElement;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      r.classList.add("intro-on");
+      setTimeout(function () { r.classList.remove("intro-on"); r.classList.add("intro-done"); }, 7000);
+    })();
+  </script>
 </head>
 <body>
+  <!-- ============ BRAND INTRO ============ -->
+  <div class="intro" id="intro-splash" aria-hidden="true">
+    <div class="intro-bg"></div>
+    <div class="intro-glow"></div>
+    <div class="intro-brand">
+      <svg class="intro-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="core" cx="50" cy="50" r="22"/></svg>
+      <div class="intro-word">Lumen<em>Frames</em></div>
+      <span class="intro-line"></span>
+      <span class="intro-studio">Studio</span>
+    </div>
+  </div>
 <a class="skip-link" href="#main">Skip to content</a>
 <div class="progress" id="progress" aria-hidden="true"></div>
 
@@ -876,7 +921,17 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
   }, { threshold: 0.25 });
 
   function observeReveals() {
-    $$(".rv:not(.in)").forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add("in")));
+    $$(".rv:not(.in)").filter((el) => !el.closest(".hero-text")).forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add("in")));
+
+  /* ============================== BRAND INTRO → HERO REVEAL ============================== */
+  const rootEl = document.documentElement;
+  const revealHero = () => $$(".hero-text .rv:not(.in)").forEach((el) => (revealIO ? revealIO.observe(el) : el.classList.add("in")));
+  if (rootEl.classList.contains("intro-on")) {
+    setTimeout(() => { rootEl.classList.replace("intro-on", "intro-done"); revealHero(); }, 4100);
+    setTimeout(() => { const s = $("#intro-splash"); if (s) s.remove(); }, 5500);
+  } else {
+    revealHero();
+  }
   }
   $$("[data-split]").forEach((el) => (splitIO ? splitIO.observe(el) : $$(".w", el).forEach((w) => w.classList.add("in"))));
   renderPackages("standard");
