@@ -1,0 +1,49 @@
+{
+  "events": [
+    {
+      "title": "Wedding Expo 2027",
+      "date": "14 Jan 2027",
+      "location": "City Convention Hall",
+      "desc": "Meet our wedding team, see live portfolio slideshows and book early-bird slots.",
+      "img": "https://images.unsplash.com/photo-1779475501433-69a3a0b310f8?auto=format&fit=crop&w=1000&q=80",
+      "status": "open"
+    },
+    {
+      "title": "Studio Open House",
+      "date": "06 Feb 2027",
+      "location": "Studio 3, Market Street",
+      "desc": "Tour the studio, try lighting setups and meet the photographers. Free entry.",
+      "img": "https://images.unsplash.com/photo-1599739291413-87017131da6a?auto=format&fit=crop&w=1000&q=80",
+      "status": "open"
+    },
+    {
+      "title": "Annual Gala Coverage",
+      "date": "12 Dec 2026",
+      "location": "Grand Ballroom",
+      "desc": "Full-evening event coverage with same-week highlight reel delivery.",
+      "img": "https://images.unsplash.com/photo-1599739291127-15c456e459ee?auto=format&fit=crop&w=1000&q=80",
+      "status": "full"
+    }
+  ],
+  "packages": {
+    "standard": [
+      { "name": "Essential", "desc": "Perfect for portraits and small shoots.", "price": "₹4,999", "unit": "/ session", "f": ["1-hour studio session", "2 outfit changes", "15 edited digital images", "Online gallery for 30 days"] },
+      { "name": "Signature", "desc": "Our most-booked package for families and couples.", "price": "₹12,999", "unit": "/ session", "f": ["2-hour session on location", "40 edited images", "Print release & 2 prints (8×10)", "Online gallery for 90 days"], "featured": true },
+      { "name": "Premier", "desc": "Full-day coverage for weddings and large events.", "price": "₹34,999", "unit": "/ event", "f": ["Up to 8 hours coverage", "2 photographers", "300+ edited images", "Highlight video & album"] }
+    ],
+    "premium": [
+      { "name": "Essential Plus", "desc": "Studio portraits with a retoucher's touch.", "price": "₹6,999", "unit": "/ session", "f": ["1.5-hour studio session", "4 outfit changes", "25 retouched images", "Online gallery for 6 months"] },
+      { "name": "Signature Plus", "desc": "Richer coverage with a printed keepsake.", "price": "₹16,999", "unit": "/ session", "f": ["3-hour session on location", "60 retouched images", "Premium photo book (20 pages)", "Priority delivery in 7 days"], "featured": true },
+      { "name": "Premier Gold", "desc": "The complete day, documented in cinematic detail.", "price": "₹49,999", "unit": "/ event", "f": ["Up to 10 hours coverage", "Team of 3 photographers", "500+ retouched images", "Cinematic film & heirloom album"] }
+    ]
+  },
+  "hours": [
+    { "day": "Monday", "open": "10:00", "close": "19:00" },
+    { "day": "Tuesday", "open": "10:00", "close": "19:00" },
+    { "day": "Wednesday", "open": "10:00", "close": "19:00" },
+    { "day": "Thursday", "open": "10:00", "close": "19:00" },
+    { "day": "Friday", "open": "10:00", "close": "20:00" },
+    { "day": "Saturday", "open": "09:00", "close": "21:00" },
+    { "day": "Sunday", "open": null, "close": null }
+  ]
+}

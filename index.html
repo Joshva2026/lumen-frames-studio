@@ -550,8 +550,19 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
 </div>
 
 <script>
-(() => {
+(async () => {
   "use strict";
+
+  // Load editable content (events, packages, hours) saved from admin.html.
+  // Falls back to the defaults below if the file is missing.
+  async function loadContent() {
+    try {
+      const r = await fetch("content.json", { cache: "no-store" });
+      return r.ok ? await r.json() : null;
+    } catch (_) { return null; }
+  }
+  const remote = await loadContent();
+
 
   /* ============================== CONFIG ============================== */
   const WHATSAPP = "919597586099";
@@ -569,20 +580,20 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
   ];
   const CATS = [["all","All"],["portrait","Portraits"],["wedding","Weddings"],["event","Events"],["product","Products"]];
 
-  const HOURS = [
+  let HOURS = [
     { day: "Monday", open: "10:00", close: "19:00" }, { day: "Tuesday", open: "10:00", close: "19:00" },
     { day: "Wednesday", open: "10:00", close: "19:00" }, { day: "Thursday", open: "10:00", close: "19:00" },
     { day: "Friday", open: "10:00", close: "20:00" }, { day: "Saturday", open: "09:00", close: "21:00" },
     { day: "Sunday", open: null, close: null },
   ];
 
-  const EVENTS = [
+  let EVENTS = [
     { title: "Wedding Expo 2027", date: "14 Jan 2027", location: "City Convention Hall", desc: "Meet our wedding team, see live portfolio slideshows and book early-bird slots.", img: "https://images.unsplash.com/photo-1779475501433-69a3a0b310f8?auto=format&fit=crop&w=1000&q=80", status: "open" },
     { title: "Studio Open House", date: "06 Feb 2027", location: "Studio 3, Market Street", desc: "Tour the studio, try lighting setups and meet the photographers. Free entry.", img: "https://images.unsplash.com/photo-1599739291413-87017131da6a?auto=format&fit=crop&w=1000&q=80", status: "open" },
     { title: "Annual Gala Coverage", date: "12 Dec 2026", location: "Grand Ballroom", desc: "Full-evening event coverage with same-week highlight reel delivery.", img: "https://images.unsplash.com/photo-1599739291127-15c456e459ee?auto=format&fit=crop&w=1000&q=80", status: "full" },
   ];
 
-  const PACKAGES = {
+  let PACKAGES = {
     standard: [
       { name: "Essential", desc: "Perfect for portraits and small shoots.", price: "₹4,999", unit: "/ session", f: ["1-hour studio session", "2 outfit changes", "15 edited digital images", "Online gallery for 30 days"] },
       { name: "Signature", desc: "Our most-booked package for families and couples.", price: "₹12,999", unit: "/ session", f: ["2-hour session on location", "40 edited images", "Print release & 2 prints (8×10)", "Online gallery for 90 days"], featured: true },
@@ -594,6 +605,12 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
       { name: "Premier Gold", desc: "The complete day, documented in cinematic detail.", price: "₹49,999", unit: "/ event", f: ["Up to 10 hours coverage", "Team of 3 photographers", "500+ retouched images", "Cinematic film & heirloom album"] },
     ],
   };
+
+  if (remote) {
+    if (Array.isArray(remote.events)) EVENTS = remote.events;
+    if (remote.packages && Array.isArray(remote.packages.standard)) PACKAGES = remote.packages;
+    if (Array.isArray(remote.hours) && remote.hours.length === 7) HOURS = remote.hours;
+  }
 
   const TESTIMONIALS = [
     { q: "They made us feel relaxed from the first call. The wedding photos feel like our day, not a performance.", n: "Ananya & Rohit", r: "Wedding, 2026" },
