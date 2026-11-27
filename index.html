@@ -24,7 +24,7 @@
 /* ============================== TOKENS ============================== */
 :root{
   --ink:#13211b; --muted:#5b6b63; --line:#d5e0d8;
-  --accent:#0f6b56; --accent-2:#e0a526; --accent-ink:#0b5443;
+  --accent:#0f6b56; --accent-2:#c9a24a; --accent-ink:#0b5443;
   --surface:#ffffff; --dark:#0e1a16; --dark-2:#17271f; --danger:#b42318; --success:#2e7d4f;
   --font-display:"Cormorant Garamond",Georgia,serif; --font-body:"Manrope",system-ui,sans-serif;
   --radius:18px; --container:1240px; --ease:cubic-bezier(.16,.84,.24,1);
@@ -115,7 +115,7 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
 .hero-text{position:relative;z-index:2;text-align:center;color:#fff;transform:translateY(calc(var(--hero-p) * -120px));opacity:calc(1 - var(--hero-p) * 1.25);max-width:1000px;padding:0 1.5rem}
 .hero-text .eyebrow{color:#ffd9c7;justify-content:center}
 .hero-text .eyebrow::before{background:#ffd9c7}
-.hero-text h1 em{color:#e0a526}
+.hero-text h1 em{color:#c9a24a}
 .hero-text .lead{font-size:clamp(1.05rem,1.6vw,1.25rem);color:#f4e6dc;max-width:620px;margin:1.4rem auto 2.4rem}
 .hero-actions{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap}
 .hero-actions .btn-ghost{border-color:#fff;color:#fff}
@@ -177,8 +177,8 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
 .overlay-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,5rem);align-items:center;width:min(100% - 3rem,1200px);margin:auto;padding:6rem 0}
 .overlay .media{aspect-ratio:4/5;border-radius:var(--radius)}
 .overlay h2{color:#fff}
-.overlay .eyebrow{color:#e0a526}
-.overlay .eyebrow::before{background:#e0a526}
+.overlay .eyebrow{color:#c9a24a}
+.overlay .eyebrow::before{background:#c9a24a}
 .overlay p{color:#cdbfb3;font-size:1.05rem}
 .overlay-close{position:fixed;top:22px;right:22px;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:1.8rem;cursor:pointer;z-index:260;transition:background .3s,transform .4s var(--ease)}
 .overlay-close:hover{background:rgba(255,255,255,.22);transform:rotate(90deg)}
@@ -199,7 +199,7 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
 .package{position:relative;background:#fff;border:1px solid var(--line);border-radius:24px;padding:2.6rem 2.2rem;display:flex;flex-direction:column;transition:opacity 1s var(--ease),transform .6s var(--ease),box-shadow .6s}
 .package:hover{transform:translateY(-10px);box-shadow:0 40px 70px -35px rgba(19,33,27,.4)}
 .package.is-featured{background:var(--dark);color:#f4e6dc;border-color:var(--dark)}
-.package.is-featured em{color:#e0a526}
+.package.is-featured em{color:#c9a24a}
 .package.is-featured .desc,.package.is-featured li{color:#cdbfb3}
 .badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--accent),var(--accent-2));color:#fff;font-size:.72rem;font-weight:700;padding:.35rem .9rem;border-radius:999px;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .package .desc{color:var(--muted);font-size:.95rem;min-height:3em;margin-bottom:0}
@@ -318,6 +318,22 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
   .map,.map iframe{min-height:320px}
 }
 @keyframes _unused{}
+/* ============================== CONVERSION + PREMIUM POLISH ============================== */
+.btn-primary{box-shadow:0 14px 30px -14px rgba(15,107,86,.6)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:2.2rem 2rem;transition:transform .6s var(--ease),box-shadow .6s var(--ease)}
+.step:hover{transform:translateY(-6px);box-shadow:0 28px 50px -28px rgba(19,33,27,.35)}
+.step b{display:block;font-family:var(--font-display);font-size:3.2rem;line-height:1;color:var(--accent-ink);margin-bottom:.6rem}
+.step h3{font-size:1.5rem;margin:0 0 .5rem}
+.step p{color:var(--muted);margin:0}
+.booking-cta{text-align:center;margin-top:3rem}
+.book-bar{display:none}
+@media (max-width:800px){
+  .steps{grid-template-columns:1fr}
+  .book-bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:150;gap:.6rem;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:rgba(245,247,242,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+  .book-bar .btn{flex:1;text-align:center;padding:.8rem 1rem;font-size:.9rem}
+  .to-top{bottom:96px!important}
+}
 </style>
 </head>
 <body>
@@ -351,12 +367,12 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
         <div class="hero-veil"></div>
       </div>
       <div class="hero-text">
-        <p class="eyebrow rv rv-up">Photography Studio · Est. 2014</p>
+        <p class="eyebrow rv rv-up">Photography studio · Portraits, weddings &amp; ceremonies</p>
         <h1 data-split>Moments, {framed} with light and care.</h1>
         <p class="lead rv rv-up">Portraits, weddings, school and corporate events, and product shoots, crafted with a calm studio process and an eye for the details you'll keep.</p>
         <div class="hero-actions rv rv-up">
-          <a href="#contact" class="btn btn-primary">Book a session</a>
-          <a href="#work" class="btn btn-ghost">View our work</a>
+          <a href="#contact" class="btn btn-primary">Check availability</a>
+          <a href="#packages" class="btn btn-ghost">See packages</a>
         </div>
       </div>
       <div class="scroll-hint" aria-hidden="true">Scroll</div>
@@ -376,10 +392,10 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
     <div class="container">
       <p class="intro-lead" data-split>We don't just take pictures. We <em>keep</em> the feeling of the day, the look on a child's face, and the light that only lasts a minute.</p>
       <div class="stats stagger">
-        <div class="stat rv rv-up" style="--d:0"><strong data-count="12">0</strong><span>Years in business</span></div>
-        <div class="stat rv rv-up" style="--d:1"><strong data-count="10" data-suffix="k+">0</strong><span>Frames delivered</span></div>
-        <div class="stat rv rv-up" style="--d:2"><strong data-count="500" data-suffix="+">0</strong><span>Events covered</span></div>
-        <div class="stat rv rv-up" style="--d:3"><strong data-count="98" data-suffix="%">0</strong><span>Clients who rebook</span></div>
+        <div class="stat rv rv-up" style="--d:0"><strong>01</strong><span>Personal planning call</span></div>
+        <div class="stat rv rv-up" style="--d:1"><strong>02</strong><span>Hand-edited images</span></div>
+        <div class="stat rv rv-up" style="--d:2"><strong>03</strong><span>Private online gallery</span></div>
+        <div class="stat rv rv-up" style="--d:3"><strong>04</strong><span>Print-ready files</span></div>
       </div>
     </div>
   </section>
@@ -421,6 +437,24 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
         <article class="service rv rv-right"><div class="num">02</div><div><h3>Weddings</h3><p>Quiet, candid storytelling from the morning preparations to the last dance.</p></div></article>
         <article class="service rv rv-left"><div class="num">03</div><div><h3>Events</h3><p>Conferences, galas, school functions and launches, delivered fast.</p></div></article>
         <article class="service rv rv-right"><div class="num">04</div><div><h3>Products</h3><p>Clean, consistent catalogue and still-life imagery for brands and stores.</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW BOOKING WORKS ============ -->
+  <section class="section" data-bg="#dce8e0" id="booking" aria-labelledby="booking-title">
+    <div class="container">
+      <header class="section-head rv rv-up">
+        <p class="eyebrow">How booking works</p>
+        <h2 id="booking-title" data-split>Three steps to <em>your date</em></h2>
+      </header>
+      <div class="steps">
+        <article class="step rv rv-up" style="--d:0"><b>1</b><h3>Enquire</h3><p>Tell us the occasion, date and location on WhatsApp or the form below.</p></article>
+        <article class="step rv rv-up" style="--d:1"><b>2</b><h3>Choose a package</h3><p>Pick the package that fits, or ask for a custom plan built around your day.</p></article>
+        <article class="step rv rv-up" style="--d:2"><b>3</b><h3>Confirm your date</h3><p>We send your plan and lock in your slot once you confirm.</p></article>
+      </div>
+      <div class="booking-cta rv rv-up">
+        <a href="#contact" class="btn btn-primary">Start your enquiry</a>
       </div>
     </div>
   </section>
@@ -554,6 +588,10 @@ img.img-fallback{background:linear-gradient(135deg,var(--accent) 0%,var(--accent
   </div>
 </footer>
 
+<div class="book-bar" aria-label="Quick booking">
+  <a href="#contact" class="btn btn-primary">Check availability</a>
+  <a href="#packages" class="btn btn-ghost">Packages</a>
+</div>
 <button class="to-top" id="to-top" aria-label="Back to top">↑</button>
 
 <!-- ============ PROJECT OVERLAY ============ -->
